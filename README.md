@@ -13,6 +13,8 @@ It is built on a seven-layer stack. You deploy it with Claude Code and a file sy
 
 **This is not for account executives.** It is built for technical sellers — the people in the room who can engage with a CTO's engineering team at a peer level, who run architecture workshops, produce technical assessments, and build proof-of-concept architectures. If that is you, this system is designed around your workflow.
 
+<img width="4064" height="2290" alt="Tech Seller OS — Seven-Layer Stack" src="https://github.com/user-attachments/assets/15548bd7-1556-4ee4-8aa8-483eb11cad6d" />
+
 ---
 
 ## What You Get
