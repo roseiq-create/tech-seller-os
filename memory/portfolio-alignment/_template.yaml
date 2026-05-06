@@ -1,0 +1,101 @@
+# [CLIENT-SLUG] Portfolio Alignment
+# Tech Seller OS · Portfolio Alignment Layer · SELLER ONLY
+# Client: [CLIENT NAME]
+# Last updated: [DATE]
+#
+# SELLER ONLY — THIS FILE NEVER SURFACES IN CLIENT-FACING OUTPUT
+#
+# This file captures how the seller's solution portfolio aligns with
+# this specific client's technical situation — against both their
+# current state and their target state.
+#
+# The two-state assessment matters:
+# - A solution that fits current state is a potential current recommendation
+# - A solution that fits target state but not current state is a roadmap item
+# - This distinction fundamentally changes the conversation and the timing
+#
+# The Architect and Strategist agents read this file to generate
+# portfolio-informed use cases and POVs. They describe capabilities
+# and outcomes in client-facing output — never product names.
+
+client: "[CLIENT NAME]"
+client_slug: "[client-slug]"
+seller: "[Your name]"
+last_updated: "[DATE]"
+
+# ─────────────────────────────────────────────────────────
+# SOLUTION ALIGNMENT ENTRIES
+# ─────────────────────────────────────────────────────────
+# One entry per solution being considered for this client.
+# Not all portfolio solutions need an entry — only those with
+# a plausible fit given this client's landscape and priorities.
+
+solutions:
+
+  - solution_name: "[Solution/Product Name — internal only]"
+    domain: "[Data & AI / Cloud & Infrastructure / Security /
+              Application Modernization / Developer Platform]"
+
+    current_state_fit:
+      score: "[Poor / Weak / Moderate / Strong]"
+      rationale: >
+        [Why this solution fits or does not fit the client's current
+        architecture. Be specific — reference actual landscape entries
+        or maturity scores that support this assessment.]
+      blocker: >
+        [What about the current state prevents or limits fit.
+        E.g. "No cloud operating model — this solution requires
+        containerization capability that does not yet exist"]
+
+    target_state_fit:
+      score: "[Poor / Weak / Moderate / Strong]"
+      rationale: >
+        [Why this solution fits the target architecture.
+        Reference specific target state landscape entries or
+        target maturity scores that create the fit.]
+      timing: "[Now / Near / Strategic]"
+        # Now: fits current state, immediate conversation
+        # Near: fits target state achievable in 6-18 months
+        # Strategic: fits longer-term target state
+
+    recommendation: "[Current pitch / Roadmap item / Not a fit]"
+
+    engagement_notes: >
+      [Commercial or relationship context specific to this client.
+      E.g. "They evaluated this category 18 months ago and had a
+      poor experience with a competitor — need to address this directly.
+      Key champion is the cloud infrastructure lead, not the CTO."]
+
+    conversation_bridge: >
+      [How to frame this solution's relevance without naming it.
+      The language to use in client conversations — capability and
+      outcome description the Strategist can use in POV generation.
+      E.g. "A cloud-native application platform that enables incremental
+      workload modernization without lift-and-shift risk"]
+
+    linked_use_cases:
+      - "[Title of use case in client.yaml that this solution enables]"
+      - "[Another linked use case]"
+
+  # Add additional solution entries below using the same structure
+
+# ─────────────────────────────────────────────────────────
+# PORTFOLIO COVERAGE SUMMARY
+# ─────────────────────────────────────────────────────────
+# High-level read of how the seller's portfolio maps to this client's
+# overall gap analysis. Informs the strategic conversation.
+
+coverage:
+  strong_current_fit:
+    - "[Domain or capability area where portfolio is well-positioned today]"
+  strong_target_fit:
+    - "[Domain or capability area where portfolio is well-positioned for target state]"
+  coverage_gaps:
+    - "[Client need where the seller's portfolio has limited coverage —
+        important for honest conversation and potential partner involvement]"
+
+strategic_narrative: >
+  [One paragraph — the portfolio story for this client.
+  How do the seller's relevant solutions combine to address this client's
+  journey from current to target state? What is the sequence?
+  Written for the seller's internal reference — not for client consumption.]

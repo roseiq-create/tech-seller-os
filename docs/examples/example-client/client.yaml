@@ -1,0 +1,533 @@
+# client.yaml — EXAMPLE CLIENT
+# First Heartland Bank
+# Last updated: 2026-04-28
+
+name: "First Heartland Bank"
+industry: "Financial Services"
+industry_slug: "financial-services"
+primary_stakeholder: "Sarah Chen, CTO"
+tier: 2
+engagement_start: "2025-11-01"
+last_updated: "2026-04-28"
+
+maturity_dimensions_override:
+  enabled: false
+  dimensions: []
+
+# ─────────────────────────────────────────────────────────
+# SIGNALS
+# ─────────────────────────────────────────────────────────
+
+signals:
+  - text: "CEO stated in Q3 2025 earnings call that technology modernization is the bank's top strategic priority for 2025-2026"
+    source: "Q3 2025 Earnings Call"
+    source_type: "earnings_call"
+    source_url: ""
+    category: "Business"
+    importance: "High"
+    date_added: "2025-11-15"
+    ingestion_type: "stated"
+
+  - text: "Core banking system is 22 years old with two documented failed migration attempts — Q2 2022 and Q4 2023"
+    source: "IT Committee Minutes reviewed in discovery"
+    source_type: "architecture_doc"
+    source_url: ""
+    category: "Technical"
+    importance: "High"
+    date_added: "2026-01-20"
+    ingestion_type: "stated"
+
+  - text: "AWS account active for 18 months, migration stalled at 12% of application workloads"
+    source: "Architecture review session, Mark Torres"
+    source_type: "conversation"
+    source_url: ""
+    category: "Technical"
+    importance: "High"
+    date_added: "2026-01-20"
+    ingestion_type: "stated"
+
+  - text: "Core banking vendor contract expires Q2 2027 — 14 months from current date"
+    source: "Contract records shared by Sarah Chen"
+    source_type: "conversation"
+    source_url: ""
+    category: "Timing"
+    importance: "High"
+    date_added: "2026-01-20"
+    ingestion_type: "stated"
+
+  - text: "OCC issued updated model risk guidance in late 2025 directly applicable to AI in lending decisions — First Heartland has not yet responded formally"
+    source: "OCC guidance review, Researcher extraction"
+    source_type: "regulatory_doc"
+    source_url: ""
+    category: "Industry"
+    importance: "High"
+    date_added: "2026-02-01"
+    ingestion_type: "inferred"
+
+  - text: "IAM environment described by CTO as having 'inherited landmines' — more fragile than documentation suggests"
+    source: "Architecture session, Sarah Chen, 2026-04-28"
+    source_type: "conversation"
+    source_url: ""
+    category: "Technical"
+    importance: "High"
+    date_added: "2026-04-28"
+    ingestion_type: "stated"
+
+  - text: "Point-to-point integrations between core banking and downstream systems — fragility confirmed as root cause of both prior migration failures"
+    source: "Architecture session, Sarah Chen, 2026-01-20"
+    source_type: "conversation"
+    source_url: ""
+    category: "Technical"
+    importance: "High"
+    date_added: "2026-01-20"
+    ingestion_type: "stated"
+
+  - text: "Data governance initiative just started — Priya Nair (Head of Data Engineering) leading, early stage"
+    source: "Sarah Chen, 2026-04-28"
+    source_type: "conversation"
+    category: "Technical"
+    importance: "Medium"
+    date_added: "2026-04-28"
+    ingestion_type: "stated"
+
+# ─────────────────────────────────────────────────────────
+# ARCHITECTURE LANDSCAPE
+# ─────────────────────────────────────────────────────────
+
+landscape:
+
+  application_portfolio:
+    current_state: >
+      Core banking system 22 years old (Tier 1 mainframe-adjacent architecture).
+      Two failed migration attempts document the fragility risk.
+      CRM is modern (cloud-native, deployed 3 years ago).
+      Custom loan origination system built in-house, partially documented,
+      estimated 15 years old. Third-party fraud detection platform integrated
+      via point-to-point connection. Core banking vendor contract expires Q2 2027.
+      Mobile banking application modernized 2 years ago — isolated success.
+    target_state: >
+      Modernized core banking platform — likely SaaS replacement given
+      failed build attempts and approaching contract deadline. Rationalized
+      loan origination system with documented APIs replacing current
+      underdocumented custom system. Integration layer rationalized to
+      replace point-to-point connections. CRM retained and extended.
+      Cloud-native by default for any new application development.
+    gap: >
+      Core banking selection and migration is the critical path.
+      Integration rationalization must precede or run parallel to core
+      banking migration — importing fragile point-to-point integrations
+      into a new core banking environment recreates the current problem.
+      Loan origination system documentation and API definition required
+      before the core banking dependency can be safely migrated.
+    last_assessed: "2026-02-15"
+    current_diagram: "diagrams/current-state.html"
+    target_diagram: ""
+
+  infrastructure_posture:
+    current_state: >
+      Primarily on-premises — data center owned, one colocation facility.
+      AWS account active 18 months, approximately 12% of application
+      workloads migrated (primarily non-critical, greenfield workloads).
+      No formal cloud operating model defined — workloads migrated
+      inconsistently without a landing zone or governance framework.
+      No cloud cost governance in place — cloud spend unmanaged.
+    target_state: >
+      Cloud operating model established with defined landing zone,
+      cost governance, and security baseline. 60-70% of application
+      workloads migrated to AWS over 18-24 months (excluding core banking
+      which follows its own migration path). On-premises footprint
+      reduced to regulatory-required and core banking during transition.
+      Core banking platform cloud-hosted (likely vendor-managed).
+    gap: >
+      Cloud operating model is the foundational prerequisite — without it,
+      continued migration imports risk. Landing zone definition, tagging
+      and cost governance, and a defined migration pattern for the
+      integration-dependent workloads are required before migration
+      velocity can increase. DevOps capability uplift required to
+      support cloud-native operations.
+    last_assessed: "2026-02-15"
+
+  integration_patterns:
+    current_state: >
+      Predominantly point-to-point integrations between core banking
+      and downstream systems — fraud detection, loan origination, CRM,
+      mobile banking. Some REST APIs (newer systems). No integration
+      platform or ESB. Batch ETL processes for reporting and data feeds.
+      Integration fragility is the documented root cause of both prior
+      migration failures — the integrations did not survive the migration.
+    target_state: >
+      Event-driven integration architecture replacing point-to-point
+      connections. API gateway for external and internal integrations.
+      Core banking system exposed via well-defined APIs rather than
+      direct database connections. Real-time event streaming for
+      fraud detection and analytics use cases.
+    gap: >
+      Integration rationalization is a migration prerequisite and a
+      data architecture prerequisite. Cannot migrate core banking
+      without addressing the integration layer first. Event-driven
+      architecture requires data engineering capability currently absent.
+    last_assessed: "2026-02-15"
+
+  data_landscape:
+    current_state: >
+      Siloed databases per business unit — no formal data strategy.
+      Core banking data accessible via direct database connections
+      (fragile, no abstraction layer). Reporting via batch ETL.
+      No real-time data capability. Third-party credit data feeds
+      integrated point-to-point. Data governance initiative just
+      started — very early stage. No data catalog, no lineage tracking,
+      no formal data ownership model.
+    target_state: >
+      Defined data platform with abstraction layer over core banking
+      data. Data governance framework established with ownership model
+      and lineage tracking. Real-time data capability for fraud,
+      analytics, and future AI use cases. Data catalog deployed.
+      OCC model risk guidance compliance framework in place for
+      any AI-in-lending use cases.
+    gap: >
+      Data governance foundation is a prerequisite for AI initiatives
+      and for OCC model risk compliance. Core banking data abstraction
+      layer required before the data platform can be properly built.
+      This creates a dependency chain: core banking integration
+      rationalization → data abstraction → governance → AI capability.
+    last_assessed: "2026-02-15"
+
+  technical_debt:
+    current_state: >
+      Core banking system (22 years old) is the highest-impact debt item
+      with an approaching contract forcing function. Custom loan origination
+      system partially undocumented — skills gap on maintenance team.
+      Point-to-point integrations throughout — high cost of change.
+      IAM environment described as having inherited fragilities — more
+      complex than documentation suggests. No CI/CD pipeline for core
+      systems — manual deployments. Cloud cost unmanaged (shadow cloud
+      spend growing).
+    target_state: >
+      Core banking debt addressed via platform replacement.
+      Loan origination system documented and either modernized or
+      replaced alongside core banking. Integration debt resolved via
+      architecture rationalization. IAM fragility remediated before
+      zero-trust initiative. CI/CD established for core systems.
+    gap: >
+      The integration and IAM debt items are prerequisites that must
+      be resolved before the higher-profile core banking work can be
+      executed safely. Attempting core banking migration while these
+      remain unaddressed is the pattern that caused the prior failures.
+    last_assessed: "2026-04-28"
+
+  security_architecture:
+    current_state: >
+      Perimeter-based security model. IAM in place but fragile —
+      CTO described "inherited landmines" in the IAM environment.
+      SIEM deployed (SOC capability operational). EDR deployed.
+      SOC2 compliant. No zero-trust program underway.
+      Cloud security posture management absent — cloud environment
+      is growing without security governance. Third-party risk
+      management program in place for critical vendors.
+    target_state: >
+      IAM fragility remediated and well-documented before any
+      zero-trust initiative begins. Cloud security posture management
+      deployed and governing the AWS environment. Zero-trust program
+      initiated — not necessarily complete, but intentionally underway.
+      Core banking platform security requirements defined before
+      vendor selection.
+    gap: >
+      IAM remediation must precede zero-trust. Cloud security posture
+      management must be established before migration velocity increases.
+      The CTO has noted that the migration timeline is outpacing the
+      security architecture preparation — this is the key sequencing risk.
+    last_assessed: "2026-04-28"
+
+# ─────────────────────────────────────────────────────────
+# MATURITY ASSESSMENT
+# ─────────────────────────────────────────────────────────
+
+maturity:
+
+  cloud_and_infrastructure:
+    current_score: 2
+    current_rationale: >
+      AWS account active for 18 months with only 12% workload migration
+      indicates an intent-execution gap rather than a strategy gap.
+      No cloud operating model defined — migrations have proceeded without
+      a landing zone, cost governance, or consistent migration pattern.
+      Infrastructure primarily on-premises. Evidence: architecture review
+      (Jan 2026), Mark Torres confirmed no formal operating model exists.
+    target_score: 4
+    target_rationale: >
+      A score of 4 is required to execute the core banking migration
+      successfully and to support the data platform needed for AI
+      initiatives. The client does not need a 5 — they are not a
+      technology company. A managed, governed cloud posture with
+      measurable migration progress is the right target for a regional
+      bank of this scale.
+    gap: >
+      Cloud operating model definition (landing zone, tagging, cost
+      governance, security baseline) is the first prerequisite.
+      DevOps capability uplift to support cloud-native operations.
+      Migration pattern definition for integration-dependent workloads.
+    last_assessed: "2026-02-15"
+    movement: null
+
+  data_and_analytics:
+    current_score: 1
+    current_rationale: >
+      Siloed databases per business unit with no formal data strategy
+      is the defining characteristic of a Level 1 data posture.
+      Data governance initiative just started — not yet operational.
+      No data catalog, no lineage, no formal ownership model.
+      Core banking data accessible only via direct database connections.
+      Evidence: architecture sessions, confirmed by CTO April 2026.
+    target_score: 3
+    target_rationale: >
+      A score of 3 — defined data platform with governance in progress —
+      is the minimum required to support AI use cases with OCC model risk
+      compliance. A score of 4+ would be premature given current
+      organizational capability and the 14-month timeline. Defined
+      is the achievable and sufficient target.
+    gap: >
+      Data governance framework with ownership model.
+      Data abstraction layer over core banking system.
+      Data catalog for primary domains.
+      Real-time data capability for fraud and analytics use cases.
+    last_assessed: "2026-02-15"
+    movement: null
+
+  ai_and_automation:
+    current_score: 1
+    current_rationale: >
+      No AI initiatives in production. No MLOps capability.
+      OCC model risk guidance has not been formally addressed.
+      RPA limited. CTO has explicitly noted that AI capability
+      cannot be built on the current data landscape — she is correct.
+      Evidence: CTO statement in April 2026 session.
+    target_score: 2
+    target_rationale: >
+      A score of 2 — pilots underway with some governance framework
+      in progress — is the realistic 18-month target given the data
+      foundation work required first. Attempting to reach 3+ without
+      the data governance and OCC compliance prerequisites in place
+      creates regulatory risk. The sequence is: data foundation first,
+      AI pilots second.
+    gap: >
+      OCC model risk guidance compliance framework (prerequisite).
+      Data governance foundation (prerequisite).
+      AI governance policy definition.
+      First AI use case in pilot (likely fraud detection or credit scoring).
+    last_assessed: "2026-02-15"
+    movement: null
+
+  security_and_resilience:
+    current_score: 3
+    current_rationale: >
+      SOC2 compliant, SIEM and EDR deployed, SOC operational.
+      Third-party risk management in place. Perimeter-based model
+      is the current norm — not zero-trust, but not primitive either.
+      The IAM fragility is a specific identified risk within an
+      otherwise adequate posture. Score is 3 because practices
+      are defined and mostly consistent — the IAM issue is an
+      exception, not the norm. Evidence: security review, April 2026.
+    target_score: 4
+    target_rationale: >
+      A score of 4 — zero-trust in progress, proactive threat management —
+      is required to support the cloud migration and core banking transition
+      safely. The IAM remediation must be complete before zero-trust
+      begins. Regulatory requirements establish a floor that makes 3
+      insufficient for the target architecture.
+    gap: >
+      IAM fragility remediation (prerequisite for zero-trust).
+      Cloud security posture management deployment.
+      Zero-trust program initiation (post-IAM).
+      Security requirements definition for core banking platform selection.
+    last_assessed: "2026-04-28"
+    movement: null
+
+  developer_experience:
+    current_score: 2
+    current_rationale: >
+      Some CI/CD exists for newer workloads. Core systems still on
+      manual deployments. Skills gap on legacy stack.
+      Cloud team formed but early stage. No platform engineering practice.
+      Evidence: architecture review, CTO confirmed manual deployments
+      for core systems in January 2026.
+    target_score: 3
+    target_rationale: >
+      A score of 3 — CI/CD established, automated testing in place,
+      deployment frequency improving — is required to execute the
+      cloud migration and modernization roadmap at pace. First Heartland
+      does not need elite DevOps metrics (score 5) — they need
+      consistent, safe deployment practices for their scale.
+    gap: >
+      CI/CD pipeline for core systems.
+      Automated testing capability uplift.
+      Cloud engineering skills development for the platform team.
+    last_assessed: "2026-02-15"
+    movement: null
+
+  application_modernization:
+    current_score: 2
+    current_rationale: >
+      Core banking system modernization awareness is high — the two
+      failed migration attempts document the intent. However, no
+      successful modernization pattern has been established. The mobile
+      banking modernization (2 years ago) is an isolated success that
+      has not scaled. Evidence: architecture review, migration history.
+    target_score: 3
+    target_rationale: >
+      A score of 3 — defined modernization program with measurable
+      progress — is the target for the 18-month horizon. Complete
+      modernization (score 4-5) is a multi-year journey. Establishing
+      a repeatable pattern with the first successful non-trivial
+      migration is the achievable and sufficient near-term goal.
+    gap: >
+      Integration layer rationalization (prerequisite).
+      Defined migration pattern for integration-dependent workloads.
+      Core banking platform selection and transition plan.
+      Loan origination system documentation.
+    last_assessed: "2026-02-15"
+    movement: null
+
+# ─────────────────────────────────────────────────────────
+# GAP ANALYSIS SUMMARY
+# ─────────────────────────────────────────────────────────
+
+gap_analysis:
+  critical_path_gap: >
+    Integration layer rationalization — replacing the point-to-point
+    integrations between core banking and downstream systems with a
+    defined integration architecture. This gap blocks: cloud migration
+    progress, core banking platform transition, and data architecture
+    development. It is the root cause of both prior failed migrations
+    and must be addressed before the core banking timeline can be met.
+  sequencing_dependencies:
+    - "Integration rationalization → Cloud migration acceleration"
+    - "Integration rationalization → Core banking migration"
+    - "Cloud operating model → DevOps uplift"
+    - "Data governance foundation → AI initiatives"
+    - "IAM remediation → Zero-trust program"
+    - "OCC compliance framework → Any AI-in-lending use cases"
+  quick_wins:
+    - "Cloud operating model definition — high visibility, enables migration progress"
+    - "IAM documentation and fragility assessment — addresses named risk"
+    - "Data governance ownership model — foundation that enables all data work"
+  strategic_gaps:
+    - "Core banking platform selection and migration — the most consequential decision"
+    - "Integration architecture rationalization — the most foundational unblock"
+
+# ─────────────────────────────────────────────────────────
+# USE CASES
+# ─────────────────────────────────────────────────────────
+
+use_cases:
+  - title: "Cloud Operating Model Establishment"
+    description: "Define and implement a cloud operating model including landing zone, cost governance, tagging strategy, and security baseline to unblock the stalled cloud migration"
+    domain: "Cloud & Infrastructure"
+    business_outcome: "Unblocks CEO-stated top strategic priority of technology modernization by establishing the foundation for migration velocity"
+    dimension_gap_addressed: "cloud_and_infrastructure"
+    current_vs_target: "Addresses current gap — foundational prerequisite"
+    impact_score: 4
+    feasibility_score: 4
+    strategic_fit_score: 5
+    time_horizon: "Now (0-6mo)"
+    status: "Scoping"
+    portfolio_aligned: true
+    dependencies: "None — this is the unblocking action"
+    voice: "Seller"
+    notes: "Mark Torres is the internal lead for this. Getting his alignment is the key to moving forward."
+
+  - title: "Integration Architecture Rationalization Assessment"
+    description: "Structured assessment of the current point-to-point integration landscape with a recommended target architecture and migration sequencing plan"
+    domain: "Application Modernization"
+    business_outcome: "Addresses the root cause of both prior migration failures and enables safe core banking migration"
+    dimension_gap_addressed: "application_modernization"
+    current_vs_target: "Bridges current to target — foundational prerequisite"
+    impact_score: 5
+    feasibility_score: 3
+    strategic_fit_score: 5
+    time_horizon: "Now (0-6mo)"
+    status: "Identified"
+    portfolio_aligned: true
+    dependencies: "Cloud operating model should be in progress before this begins"
+    voice: "Seller"
+    notes: "This is the conversation Sarah needs to have but has been avoiding — it means confronting why the prior migrations failed."
+
+  - title: "Core Banking Modernization Options Framework"
+    description: "Structured assessment of core banking replacement options with evaluation criteria, risk profiles, and migration sequencing for each approach"
+    domain: "Application Modernization"
+    business_outcome: "Positions First Heartland to make the right core banking decision before the contract deadline, not a rushed one"
+    dimension_gap_addressed: "application_modernization"
+    current_vs_target: "Enables target state — strategic initiative"
+    impact_score: 5
+    feasibility_score: 2
+    strategic_fit_score: 5
+    time_horizon: "Near (6-18mo)"
+    status: "Identified"
+    portfolio_aligned: false
+    dependencies: "Integration rationalization assessment, Cloud operating model"
+    voice: "Seller"
+    notes: "This is the strategic anchor of the engagement. Everything else is a prerequisite for this conversation going well."
+
+  - title: "Data Governance Foundation"
+    description: "Data governance framework including ownership model, data catalog for primary domains, and lineage tracking to enable AI initiatives and OCC compliance"
+    domain: "Data & AI"
+    business_outcome: "Prerequisite for AI capability and OCC model risk compliance — enables future competitive differentiation"
+    dimension_gap_addressed: "data_and_analytics"
+    current_vs_target: "Bridges current to target"
+    impact_score: 4
+    feasibility_score: 3
+    strategic_fit_score: 4
+    time_horizon: "Near (6-18mo)"
+    status: "Identified"
+    portfolio_aligned: true
+    dependencies: "Data abstraction layer over core banking (which depends on integration rationalization)"
+    voice: "Seller"
+    notes: "Priya Nair needs to be brought in before this moves forward. She is the data architecture authority and we have not met her yet."
+
+# ─────────────────────────────────────────────────────────
+# ROADMAP
+# ─────────────────────────────────────────────────────────
+
+roadmap:
+  now:
+    initiatives:
+      - "Cloud Operating Model Establishment"
+      - "Integration Architecture Rationalization Assessment"
+      - "IAM Fragility Documentation and Remediation Plan"
+    theme: "Establish the technical foundations that make everything else possible"
+  near:
+    initiatives:
+      - "Core Banking Modernization Options Framework"
+      - "Data Governance Foundation"
+      - "Cloud Security Posture Management Deployment"
+    theme: "Build the platform for the consequential decisions"
+  strategic:
+    initiatives:
+      - "Core Banking Platform Selection and Migration"
+      - "AI-in-Lending Pilot (post-data governance)"
+      - "Zero-Trust Architecture Program"
+    theme: "Execute the transformational decisions on a sound foundation"
+  sequencing_conflicts: []
+  missing_prerequisites:
+    - "Priya Nair engagement required before Data Governance Foundation can move forward"
+    - "CFO alignment on capital investment framework required before Core Banking Options can be presented"
+
+# ─────────────────────────────────────────────────────────
+# SOURCE REGISTRY
+# ─────────────────────────────────────────────────────────
+
+source_registry:
+  - source: "Q3 2025 Earnings Call Transcript"
+    type: "earnings_call"
+    date_ingested: "2025-11-15"
+    signals_extracted: 4
+    last_refreshed: "2025-11-15"
+  - source: "IT Committee Architecture Review Minutes (Jan 2026)"
+    type: "architecture_doc"
+    date_ingested: "2026-01-22"
+    signals_extracted: 6
+    last_refreshed: "2026-01-22"
+  - source: "OCC Model Risk Management Guidance Update (2025)"
+    type: "regulatory_doc"
+    date_ingested: "2026-02-01"
+    signals_extracted: 3
+    last_refreshed: "2026-02-01"

@@ -1,0 +1,25 @@
+# stakeholder-map.yaml
+# Tech Seller OS · SELLER ONLY — NEVER SHARE WITH CLIENTS
+# Political intelligence about the buying organization
+# Updated by the Orchestrator after sessions where political dynamics shift
+
+client: ""
+last_updated: ""
+
+stakeholders: []
+
+# Entry format:
+# - name: ""
+#   title: ""
+#   decision_role: "[Economic buyer / Technical authority / Champion / End user / Influencer / Gatekeeper]"
+#   relationship_status: "[Trusted Advisor / Preferred Vendor / Neutral / Skeptical / Unknown]"
+#   momentum: "[Warming / Stable / Cooling / Unknown]"
+#   position_on_initiative: "[Advocate / Aligned / Neutral / Resistant / Unknown]"
+#   confidence: "[High / Medium / Low]"
+#   evidence: ""
+#   unknowns: ""
+#   suggested_action: ""
+
+decision_dynamics: ""
+critical_unknowns: []
+political_hypotheses: []

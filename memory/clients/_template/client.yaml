@@ -1,0 +1,310 @@
+# client.yaml
+# Tech Seller OS · Layer 4 · Memory · Per Client
+# Client: [CLIENT NAME]
+# Created: [DATE] | Last updated: [DATE]
+#
+# The structured client record. Contains signals, architecture landscape
+# (current AND target state), maturity scoring (current AND target),
+# gap analysis, use cases, and roadmap.
+#
+# MATURITY DIMENSIONS: By default, this client uses the dimension set
+# defined in memory/seller/profile.yaml. To use a different set for
+# this client, set maturity_dimensions_override.enabled: true and define
+# the dimensions below. The Orchestrator resolves which set to use before
+# every assessment.
+
+name: "[Client Organization Name]"
+industry: "[Industry]"
+industry_slug: "[industry-slug]"
+primary_stakeholder: "[Name, Title]"
+tier: 2
+engagement_start: "[DATE]"
+last_updated: "[DATE]"
+
+# ─────────────────────────────────────────────────────────
+# DIMENSION SET
+# ─────────────────────────────────────────────────────────
+# Controls which maturity dimensions are used for this client.
+# Default: use seller's dimensions from profile.yaml (recommended)
+# Override: define client-specific dimensions below
+
+maturity_dimensions_override:
+  enabled: false
+  # If enabled: true, define dimensions here using the same format
+  # as profile.yaml maturity_dimensions. Only do this when a client
+  # engagement genuinely requires different dimensions.
+  # Example: a highly regulated client might need a
+  # Regulatory & Compliance dimension not in your default set.
+  dimensions: []
+
+# ─────────────────────────────────────────────────────────
+# SIGNALS
+# ─────────────────────────────────────────────────────────
+
+signals:
+  - text: "[Signal text — specific and sourced]"
+    source: "[Source name]"
+    source_type: "[annual_report / earnings_call / architecture_doc /
+                   client_stated / analyst_report / news /
+                   regulatory_doc / conversation]"
+    source_url: "[URL if available]"
+    category: "[Business / Technical / Industry / Timing]"
+    importance: "[High / Medium / Low]"
+    date_added: "[DATE]"
+    ingestion_type: "[stated / inferred]"
+
+# ─────────────────────────────────────────────────────────
+# ARCHITECTURE LANDSCAPE
+# ─────────────────────────────────────────────────────────
+# Each domain: current_state, target_state, gap.
+# No vendor or product names — capabilities and patterns only.
+
+landscape:
+
+  application_portfolio:
+    current_state: >
+      [Describe the current application landscape — key systems and their
+      strategic importance, age of core platforms, known modernization
+      needs, technical debt visible at the application layer.
+      Example areas: core business applications, CRM and customer systems,
+      finance and ERP platforms, custom-built internal tools, integration
+      middleware, analytics platforms, legacy or end-of-life systems.]
+    target_state: >
+      [Describe the target application architecture — what the portfolio
+      needs to look like to support the client's stated priorities.
+      Which systems need to be modernized, replaced, rationalized, or retired.
+      Connected to specific use cases and priorities — not generic best practice.]
+    gap: >
+      [Specific changes required to move from current to target.
+      Note which gaps must close before others — sequencing matters.]
+    last_assessed: "[DATE]"
+    current_diagram: ""
+    target_diagram: ""
+
+  infrastructure_posture:
+    current_state: >
+      [Describe current infrastructure — where workloads live, cloud
+      adoption status, on-premises posture, migration activity underway.
+      Example areas: on-premises data centers, colocation, public cloud
+      environments and their maturity, hybrid distribution, mainframe.]
+    target_state: >
+      [Target infrastructure posture — cloud operating model, workload
+      distribution, migration outcomes needed to support priorities.]
+    gap: >
+      [What needs to change — operating model elements, migration
+      milestones, or infrastructure capabilities required.]
+    last_assessed: "[DATE]"
+
+  integration_patterns:
+    current_state: >
+      [Describe how systems connect — integration approaches in use,
+      known fragility, any integration platform or middleware.
+      Example areas: API-based integrations, event streaming, batch ETL,
+      point-to-point connections, integration platforms, file-based
+      transfers, manual handoffs.]
+    target_state: >
+      [Target integration architecture — patterns and platforms needed
+      to support the target application and data landscape.]
+    gap: >
+      [Integration capabilities or refactoring required to move from
+      current fragile integrations to target state.]
+    last_assessed: "[DATE]"
+
+  data_landscape:
+    current_state: >
+      [Describe the data environment — how data is stored and accessed,
+      governance maturity, analytics capability, quality issues.
+      Example areas: centralized vs. siloed stores, real-time vs. batch
+      availability, governance and ownership model, MDM, third-party
+      data sources, analytics and reporting maturity.]
+    target_state: >
+      [Target data architecture — what the client needs to support AI,
+      analytics, and data-driven decisions at their target scale.]
+    gap: >
+      [Data capabilities that must be built to reach target state —
+      governance, integration, quality, or platform gaps.]
+    last_assessed: "[DATE]"
+
+  technical_debt:
+    current_state: >
+      [Describe the most significant technical debt — systems, practices,
+      or architectural decisions limiting velocity or increasing risk.
+      Example areas: end-of-life systems in production, undocumented
+      systems, fragile integrations, manual workarounds, skills gaps
+      on legacy platforms, high-cost legacy contracts, shadow IT.]
+    target_state: >
+      [Which debt items must be resolved to achieve target state —
+      not necessarily zero debt, but the specific blockers to progress.]
+    gap: >
+      [Remediation priorities — which items have highest impact
+      and the sequence in which they should be addressed.]
+    last_assessed: "[DATE]"
+
+  security_architecture:
+    current_state: >
+      [Describe security posture — what is working, what is exposed,
+      what is in flight. Current security model and capabilities.
+      Example areas: IAM maturity, network security model, detection
+      and response capability, cloud security posture, compliance
+      frameworks in place, third-party risk management.]
+    target_state: >
+      [Target security architecture — the posture required to support
+      the target infrastructure and application landscape securely.
+      Note: security is often a dependency, not an afterthought.]
+    gap: >
+      [Security capabilities that must be established before or
+      alongside other target state changes.]
+    last_assessed: "[DATE]"
+
+# ─────────────────────────────────────────────────────────
+# MATURITY ASSESSMENT
+# ─────────────────────────────────────────────────────────
+# Populated by the Architect agent using the resolved dimension set.
+# The Orchestrator determines which dimensions to use (seller default
+# or client override) and passes them to the Architect.
+#
+# Structure below matches the six default dimensions from profile.yaml.
+# If using custom dimensions, the Architect generates the appropriate
+# structure based on the resolved dimension set.
+#
+# Scale: 1=Initial, 2=Developing, 3=Defined, 4=Managed, 5=Optimized
+# Target score: minimum sufficient for stated priorities — NOT necessarily 5.
+
+maturity:
+
+  cloud_and_infrastructure:
+    current_score: null
+    current_rationale: >
+      [2-3 sentences citing specific signals and landscape observations.
+      What evidence justifies this score?]
+    target_score: null
+    target_rationale: >
+      [Why is this target sufficient for this client's specific context?
+      What do they need to be able to do at this maturity level?]
+    gap: >
+      [Specific capabilities, practices, or organizational changes
+      required to move from current to target score.]
+    last_assessed: "[DATE]"
+    movement: null
+
+  data_and_analytics:
+    current_score: null
+    current_rationale: ""
+    target_score: null
+    target_rationale: ""
+    gap: ""
+    last_assessed: "[DATE]"
+    movement: null
+
+  ai_and_automation:
+    current_score: null
+    current_rationale: ""
+    target_score: null
+    target_rationale: >
+      [Note any industry-specific AI governance requirements that establish
+      a minimum target regardless of business priority — e.g. OCC model
+      risk guidance for financial services AI in lending decisions.]
+    gap: ""
+    last_assessed: "[DATE]"
+    movement: null
+
+  security_and_resilience:
+    current_score: null
+    current_rationale: ""
+    target_score: null
+    target_rationale: >
+      [Note any regulatory or compliance requirements that set a floor
+      on acceptable security maturity for this client.]
+    gap: ""
+    last_assessed: "[DATE]"
+    movement: null
+
+  developer_experience:
+    current_score: null
+    current_rationale: ""
+    target_score: null
+    target_rationale: >
+      [What engineering capability does the target architecture require
+      to be executable? This score sets the execution capacity constraint.]
+    gap: ""
+    last_assessed: "[DATE]"
+    movement: null
+
+  application_modernization:
+    current_score: null
+    current_rationale: ""
+    target_score: null
+    target_rationale: ""
+    gap: ""
+    last_assessed: "[DATE]"
+    movement: null
+
+  # If maturity_dimensions_override.enabled is true, the Architect
+  # generates entries here matching the override dimension set instead.
+
+# ─────────────────────────────────────────────────────────
+# GAP ANALYSIS SUMMARY
+# ─────────────────────────────────────────────────────────
+
+gap_analysis:
+  critical_path_gap: >
+    [The single most important gap — the one blocking the most
+    other progress. Often architectural foundation work.]
+  sequencing_dependencies:
+    - "[Gap that must close before X can be addressed]"
+  quick_wins:
+    - "[A gap closeable quickly with high visible impact]"
+  strategic_gaps:
+    - "[A gap requiring sustained effort fundamental to target state]"
+
+# ─────────────────────────────────────────────────────────
+# USE CASES
+# ─────────────────────────────────────────────────────────
+
+use_cases:
+  - title: "[Use case title — specific and descriptive]"
+    description: "[One sentence — what it does and for whom]"
+    domain: "[Data & AI / Cloud & Infrastructure / Security /
+              Application Modernization / Developer Platform]"
+    business_outcome: "[Linked to a specific stated client priority]"
+    dimension_gap_addressed: "[Which dimension id gap this addresses]"
+    current_vs_target: "[Addresses current gap / Enables target state /
+                         Bridges current to target]"
+    impact_score: null
+    feasibility_score: null
+    strategic_fit_score: null
+    time_horizon: "[Now (0-6mo) / Near (6-18mo) / Strategic (18-36mo)]"
+    status: "[Identified / Scoping / PoC / In Flight / Production]"
+    portfolio_aligned: null
+    dependencies: ""
+    voice: "[Seller / Client / AI Suggested]"
+    notes: ""
+
+# ─────────────────────────────────────────────────────────
+# ROADMAP
+# ─────────────────────────────────────────────────────────
+
+roadmap:
+  now:
+    initiatives: []
+    theme: ""
+  near:
+    initiatives: []
+    theme: ""
+  strategic:
+    initiatives: []
+    theme: ""
+  sequencing_conflicts: []
+  missing_prerequisites: []
+
+# ─────────────────────────────────────────────────────────
+# SOURCE REGISTRY
+# ─────────────────────────────────────────────────────────
+
+source_registry:
+  - source: "[Document name or URL]"
+    type: "[annual_report / earnings_call / architecture_doc /
+            analyst_report / presentation / regulatory_doc / other]"
+    date_ingested: "[DATE]"
+    signals_extracted: null
+    last_refreshed: "[DATE]"

@@ -1,0 +1,40 @@
+# sessions.yaml
+# Tech Seller OS · Layer 4 · Memory · Per Client
+# Meeting history, Coach scores, and follow-up records
+# Appended automatically by the Orchestrator after each post-meeting debrief
+
+# Each session entry is appended below after seller confirmation.
+# The Orchestrator reads the last 3 entries for context assembly.
+# Full history is used by the Coach for longitudinal trend analysis.
+
+sessions: []
+
+# Entry format (added automatically):
+# - date: "YYYY-MM-DD"
+#   timestamp: "ISO8601"
+#   type: "pre-meeting-brief / post-meeting-debrief / working-session / call"
+#   stakeholders: ["Name, Title"]
+#   purpose: "Description"
+#   summary: "One sentence — most important thing learned or decided"
+#   debrief:
+#     q1_learned: ""
+#     q2_question_worked: ""
+#     q3_question_avoided: ""
+#     q4_momentum_lost: ""
+#     q5_close: ""
+#     q6_real_constraint: ""
+#     talk_ratio: ""
+#     quality_score: ""
+#   coaching:
+#     pov_originality: null
+#     discovery_depth: null
+#     credibility_evidence: null
+#     pivot_speed: null
+#     bridge_precision: null
+#     close_concreteness: null
+#     listening_ratio: null
+#     question_sharpness: null
+#     observations: ""
+#     practice_priorities: []
+#   follow_up_draft: ""
+#   memory_updates_confirmed: []

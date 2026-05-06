@@ -1,0 +1,17 @@
+# POV Corpus
+# Your authored points of view over time.
+# Add entries after authoring a POV that landed or taught you something.
+
+povs: []
+
+# Entry format:
+# - date: "YYYY-MM-DD"
+#   client: "[client-slug or industry-generic]"
+#   title: "[One-line description]"
+#   components:
+#     observed_reality: ""
+#     tension: ""
+#     implication: ""
+#     direction: ""
+#   outcome: "[What happened — did it land? How did the client respond?]"
+#   originality_score: null

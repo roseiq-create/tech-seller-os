@@ -1,0 +1,246 @@
+# profile.yaml
+# Tech Seller OS · Seller Memory · Solution Portfolio + Dimension Set
+# Last updated: [DATE]
+#
+# Two things live here:
+# 1. Your maturity dimension set — used for all client assessments
+# 2. Your solution portfolio — capabilities, fit signals, sources
+#
+# The maturity dimensions defined here are the canonical starting point
+# for all technical assessments. Edit them to match your portfolio focus.
+# The Orchestrator reads this file to resolve the active dimension set
+# before every maturity assessment.
+#
+# Run `ingest [url]` to refresh portfolio sources and surface updated
+# capability intelligence as suggestions for review.
+
+seller_name: "[Your name]"
+last_updated: "[DATE]"
+
+# ─────────────────────────────────────────────────────────
+# MATURITY DIMENSIONS
+# ─────────────────────────────────────────────────────────
+# These six dimensions are the default starting point.
+# Edit, remove, or add dimensions to match your portfolio.
+# Minimum 3, maximum 8.
+# Use lowercase_underscore for id — no spaces or special characters.
+#
+# After saving, the Orchestrator uses your updated set for all new
+# assessments. Existing client assessments retain their original dimensions.
+#
+# EXAMPLE CUSTOM DIMENSIONS (uncomment to use):
+#
+# - id: platform_engineering
+#   name: "Platform Engineering"
+#   description: >
+#     Internal developer platform maturity, self-service infrastructure
+#     capability, golden path adoption, platform team structure
+#   why_it_matters: >
+#     Relevant for clients building internal platforms or adopting
+#     platform engineering practices
+#   scale:
+#     1: "No platform practice — teams provision own infrastructure"
+#     2: "Some shared tooling, no formal platform team or IDP"
+#     3: "Platform team exists, golden paths defined, partial adoption"
+#     4: "IDP in production, high adoption, measurable velocity improvement"
+#     5: "Industry-leading platform practice, continuous improvement"
+#
+# - id: data_governance
+#   name: "Data Governance & Compliance"
+#   description: >
+#     Data governance maturity, regulatory compliance posture,
+#     data lineage and audit capability, data ownership model
+#   why_it_matters: >
+#     Critical for financial services, healthcare, and public sector
+#
+# - id: observability
+#   name: "Observability & Site Reliability"
+#   description: >
+#     Monitoring maturity, distributed tracing, SRE practice adoption,
+#     incident response and MTTR performance
+#   why_it_matters: >
+#     Relevant for clients modernizing operations or adopting SRE
+
+maturity_dimensions:
+
+  - id: cloud_and_infrastructure
+    name: "Cloud & Infrastructure"
+    description: >
+      Cloud adoption maturity, operating model definition, workload
+      migration progress, infrastructure modernization, and multi-cloud
+      or hybrid cloud management capability
+    why_it_matters: >
+      Foundation for most modernization journeys. Low maturity here
+      blocks progress in almost every other dimension.
+    scale:
+      1: "On-premises primary, no cloud strategy, ad hoc cloud usage if any"
+      2: "Cloud account active, some workloads migrated, no operating model"
+      3: "Cloud operating model defined, consistent migration approach, 30-50% migrated"
+      4: "Cloud-first posture, mature operating model, cost governance in place"
+      5: "Multi-cloud or hybrid optimized, cloud-native by default, continuous optimization"
+
+  - id: data_and_analytics
+    name: "Data & Analytics"
+    description: >
+      Data architecture maturity, data governance and ownership model,
+      data quality practices, analytics and reporting capability,
+      and real-time vs. batch data availability
+    why_it_matters: >
+      Prerequisite for AI and automation. Poor data maturity is the
+      most common hidden blocker to AI initiatives.
+    scale:
+      1: "Siloed databases per business unit, no formal data strategy"
+      2: "Some data integration, basic reporting, governance awareness but not practice"
+      3: "Defined data platform, governance in progress, analytics capability established"
+      4: "Managed data platform, governed, real-time capability, data products emerging"
+      5: "Data mesh or equivalent, self-serve analytics, data as a product"
+
+  - id: ai_and_automation
+    name: "AI & Automation"
+    description: >
+      AI initiative maturity, automation adoption across business processes,
+      MLOps and model governance capability, and responsible AI practices
+    why_it_matters: >
+      Increasingly a board-level priority. Many clients have pilots but
+      few have production AI at scale. Governance gaps are common.
+    scale:
+      1: "No AI initiatives, RPA limited or absent, manual processes dominant"
+      2: "AI pilots underway, some RPA deployed, no MLOps or governance framework"
+      3: "Some AI in production, MLOps practices defined, governance framework in progress"
+      4: "Multiple AI use cases in production, MLOps mature, governance enforced"
+      5: "AI-native practices, continuous model improvement, measurable business outcomes"
+
+  - id: security_and_resilience
+    name: "Security & Resilience"
+    description: >
+      Security architecture maturity, identity and access management,
+      detection and response capability, cloud security posture,
+      compliance framework adherence, and business resilience practices
+    why_it_matters: >
+      Often a hard dependency on other dimensions. Cloud migration and
+      AI adoption both have security prerequisites that clients underestimate.
+    scale:
+      1: "Perimeter-based security, reactive posture, compliance gaps"
+      2: "IAM in place, basic SIEM, compliance in progress"
+      3: "Defined security architecture, SOC capability, cloud security posture managed"
+      4: "Zero-trust in progress or deployed, proactive threat management"
+      5: "Zero-trust deployed, continuous optimization, security as enabler not blocker"
+
+  - id: developer_experience
+    name: "Developer Experience & Engineering Velocity"
+    description: >
+      Engineering velocity, DevOps and CI/CD maturity, internal toolchain
+      quality, developer productivity practices, and the organizational
+      capability to deliver software change at pace
+    why_it_matters: >
+      The execution capacity dimension. High strategic ambition with low
+      developer experience maturity means the roadmap cannot be executed
+      regardless of how good the strategy is.
+    scale:
+      1: "Manual deployments, no CI/CD, long release cycles, high change failure rate"
+      2: "Some CI/CD, inconsistent practices across teams, testing gaps"
+      3: "CI/CD established, automated testing in place, deployment frequency improving"
+      4: "High deployment frequency, low change failure rate, developer productivity measured"
+      5: "Elite DORA metrics, platform engineering supporting high autonomy"
+
+  - id: application_modernization
+    name: "Application Modernization"
+    description: >
+      Legacy application portfolio modernization progress, technical debt
+      management discipline, architectural evolution toward modern patterns,
+      and organizational capability to execute modernization at scale
+    why_it_matters: >
+      Often the longest journey and highest-risk dimension. Failed
+      modernization attempts create organizational scar tissue that
+      shapes how clients approach the next attempt.
+    scale:
+      1: "Legacy dominant, no active modernization, technical debt unmanaged"
+      2: "Modernization awareness, some initiatives started but not systemic"
+      3: "Defined modernization program, patterns established, measurable progress"
+      4: "Significant legacy reduced, modern architecture dominant, debt actively managed"
+      5: "Modernization as continuous practice, architecture evolves at business pace"
+
+  # ── ADD CUSTOM DIMENSIONS BELOW ────────────────────────────────
+  # Copy a block above, change the id and content, save this file.
+  # The Orchestrator will use your updated dimension set automatically.
+
+# ─────────────────────────────────────────────────────────
+# SOLUTION PORTFOLIO
+# ─────────────────────────────────────────────────────────
+
+portfolio:
+
+  - name: "[Solution or Product Name]"
+    domain: "[Data & AI / Cloud & Infrastructure / Security /
+              Application Modernization / Developer Platform]"
+    version_or_tier: "[Optional]"
+
+    capabilities: >
+      [Plain language description of what this solution does well.
+      Write as you would explain it to a peer engineer, not a customer.
+      Focus on what it actually does, not marketing positioning.]
+
+    common_customer_problems: >
+      [The specific technical and business problems this solution addresses.
+      Phrased as customer problems, not product features.]
+
+    fit_signals: >
+      [Patterns in a client's landscape or maturity assessment that
+      indicate strong fit. Reference specific dimension scores and
+      landscape characteristics where useful.
+      E.g. "Cloud & Infrastructure score 2-3 with active cloud account
+      but stalled migration. Application portfolio showing legacy monolithic
+      systems with modernization intent documented in signals."]
+
+    fit_antipatterns: >
+      [Conditions where this solution is a poor fit. Be honest —
+      this protects your credibility in the room.]
+
+    known_limitations: >
+      [What this solution does not do well. For your own calibration
+      and to inform the Devil's Advocate's challenge capability.]
+
+    dimension_relevance:
+      # Reference dimension ids from maturity_dimensions above
+      primary: ["[dimension_id]"]
+      secondary: ["[dimension_id]"]
+
+    maturity_fit_range: "[e.g. Best fit for clients at dimension score 2-3]"
+
+    industry_fit:
+      strong: ["[industry]"]
+      limited: ["[industry]"]
+      notes: ""
+
+    competitive_context: >
+      [Competitive landscape — alternatives, genuine differentiation,
+      weaknesses vs. competitors. Seller knowledge only — never in client output.]
+
+    sources:
+      - url: "[Product documentation URL]"
+        type: "[product_docs / reference_architecture / technical_whitepaper /
+                competitive_analysis / release_notes]"
+        last_ingested: "[DATE]"
+      - file: "[path/to/local/pdf]"
+        type: "[type]"
+        last_ingested: "[DATE]"
+
+  # Add additional portfolio entries using the same structure
+
+# ─────────────────────────────────────────────────────────
+# PORTFOLIO SUMMARY
+# ─────────────────────────────────────────────────────────
+
+primary_domains:
+  - "[Domain where you have strongest portfolio depth]"
+
+portfolio_gaps: >
+  [Areas where your current portfolio does not address common
+  client technical needs. Important for honest gap analysis.]
+
+portfolio_focus_this_quarter: >
+  [Which solutions are you actively positioning and why.]
+
+recent_wins_patterns: >
+  [Patterns in recent successful engagements — which solutions landed,
+  in which client contexts, and why.]

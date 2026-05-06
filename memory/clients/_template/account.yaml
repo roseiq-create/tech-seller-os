@@ -1,0 +1,51 @@
+# account.yaml
+# Tech Seller OS · Layer 4 · Memory · Per Client
+# This file exists for ALL clients regardless of tier.
+# The Orchestrator reads this first to determine engagement depth.
+
+name: "[Client Organization Name]"
+industry: "[Industry]"
+industry_slug: "[industry-slug]"  # must match a folder in memory/industries/
+
+# TIER — the Orchestrator uses this to determine which files to read
+# and which skills are available for this client.
+#
+# 1 = Signal Capture: account.yaml + signals.yaml only
+#     Use for: new prospects, inactive accounts, large territory coverage
+#     Available skills: research, ingest, basic pre-meeting (Researcher only)
+#
+# 2 = Active Technical Engagement: full client record
+#     Use for: active technical engagements where strategy work is underway
+#     Available skills: full skill set
+#
+# 3 = Strategic Technical Partnership: full record + longitudinal history
+#     Use for: long-term dedicated accounts, multi-year relationships
+#     Available skills: full skill set + longitudinal analysis
+tier: 1
+
+# PRIMARY CONTACT
+primary_contact:
+  name: "[Name]"
+  title: "[Title]"
+  email: "[Optional]"
+  linkedin: "[Optional URL]"
+
+# RELATIONSHIP STATUS
+relationship_status: "[Vendor / Preferred Partner / Trusted Advisor]"
+relationship_momentum: "[Expanding / Stable / At Risk / New]"
+last_interaction: "[DATE]"
+
+# ENGAGEMENT SUMMARY (one line — updated by Orchestrator after each session)
+engagement_summary: "[Current state of the engagement in one sentence]"
+
+# NOTES
+notes: ""
+
+# UPGRADE PROMPT
+# When should this account be upgraded to Tier 2?
+# The Orchestrator will prompt you if engagement activity suggests
+# an upgrade would be valuable.
+tier_upgrade_criteria: >
+  [Optional: describe what would need to be true to upgrade this
+  account to Tier 2. E.g. "If they agree to a technical assessment
+  or if we get a second meeting with the CTO"]

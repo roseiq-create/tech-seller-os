@@ -1,0 +1,17 @@
+# account.yaml — EXAMPLE CLIENT
+# First Heartland Bank
+# This is a populated example showing what a Tier 2 client record looks like.
+
+name: "First Heartland Bank"
+industry: "Financial Services"
+industry_slug: "financial-services"
+primary_contact:
+  name: "Sarah Chen"
+  title: "Chief Technology Officer"
+  linkedin: ""
+tier: 2
+relationship_status: "Preferred Partner"
+relationship_momentum: "Stable"
+last_interaction: "2026-04-28"
+engagement_summary: "Active technical strategy engagement focused on cloud migration sequencing and core banking modernization ahead of vendor contract expiry in Q2 2027"
+tier_upgrade_criteria: "Already Tier 2 — upgrade to Tier 3 if engagement extends beyond 18 months"
